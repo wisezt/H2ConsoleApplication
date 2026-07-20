@@ -23,6 +23,23 @@ mvn compile exec:java -Dexec.args="9092"
 
 The application opens `http://localhost:8082` (or the selected port) in the default browser. Press `Ctrl+C` in the terminal to stop the server.
 
+## Default testing database
+
+At startup, the application creates a small testing database at `data/test-database.mv.db`. It contains a `TEST_ITEM` table and one sample row.
+
+Use the absolute JDBC URL printed in the terminal. When Maven is started from the project directory, this portable equivalent also works:
+
+```text
+jdbc:h2:file:./data/test-database
+```
+
+The default credentials are:
+
+- User name: `sa`
+- Password: leave empty
+
+The initializer is safe to run repeatedly: it preserves the database and only inserts the sample row when it is missing.
+
 ## Connect to an existing `.mv.db` file
 
 On the H2 login page:
